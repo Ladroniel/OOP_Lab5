@@ -1,24 +1,28 @@
 #include <gtest/gtest.h>
-#include "../src/list.hpp"
-#include "../src/memory_resource.hpp"
+#include "list.hpp"
+#include "memory_resource.hpp"
 
-TEST(ListTest, PushBackAndSize) {
-    FixedVectorMemoryResource pool(2048);
+TEST(ListTest, PushBackWorks) {
+    FixedVectorMemoryResource pool(512);
     List<int> lst(&pool);
+
     lst.push_back(1);
     lst.push_back(2);
     lst.push_back(3);
-    ASSERT_EQ(lst.size(), 3);
+
+    EXPECT_EQ(lst.size(), 3u);
+
+    int sum = 0;
+    for (int x : lst) sum += x;
+    EXPECT_EQ(sum, 6);
 }
 
-TEST(ListTest, IteratorWorks) {
-    FixedVectorMemoryResource pool(2048);
+TEST(ListTest, ClearWorks) {
+    FixedVectorMemoryResource pool(512);
     List<int> lst(&pool);
-    lst.push_back(5);
-    lst.push_back(7);
 
-    auto it = lst.begin();
-    ASSERT_EQ(*it, 5);
-    ++it;
-    ASSERT_EQ(*it, 7);
+    lst.push_back(42);
+    lst.clear();
+
+    EXPECT_TRUE(lst.empty());
 }

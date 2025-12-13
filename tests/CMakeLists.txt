@@ -1,4 +1,11 @@
-add_executable(runTests test_list.cpp)
-target_include_directories(runTests PRIVATE ../src)
-target_link_libraries(runTests gtest gtest_main pthread)
-add_test(NAME runTests COMMAND runTests)
+add_executable(unit_tests
+    test_list.cpp
+)
+
+target_link_libraries(unit_tests PRIVATE
+    core
+    GTest::gtest_main
+)
+
+include(GoogleTest)
+gtest_discover_tests(unit_tests)
